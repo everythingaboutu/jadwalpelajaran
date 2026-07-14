@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>XI TKJ 4</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+
+    --bg:#e8e0d2;
+    --paper:#f8f4ec;
+    --card:#ffffff;
+    --text:#1d1d1d;
+    --secondary:#666;
+    --line:#d7d0c6;
+    --shadow:0 15px 40px rgba(0,0,0,.12);
+
+}
+
+body.dark{
+
+    --bg:#171717;
+    --paper:#232323;
+    --card:#2b2b2b;
+    --text:#f5f5f5;
+    --secondary:#bdbdbd;
+    --line:#3c3c3c;
+    --shadow:0 15px 35px rgba(0,0,0,.45);
+
+}
+
+body{
+
+    background:var(--bg);
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    transition:.35s;
+    overflow-x:hidden;
+  body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background-image:
+    radial-gradient(rgba(0,0,0,.04) 1px,transparent 1px);
+
+    background-size:18px 18px;
+
+    opacity:.4;
+
+    pointer-events:none;
+
+}
+
+.container{
+
+    width:min(1100px,92%);
+    margin:auto;
+    padding:35px 0 80px;
+
+}
+
+.header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:35px;
+
+}
+
+.logo{
+
+    font-family:'Cormorant Garamond',serif;
+    font-size:40px;
+    font-weight:700;
+    letter-spacing:3px;
+
+}
+
+.actions{
+
+    display:flex;
+    gap:12px;
+
+}
+
+button{
+
+    border:none;
+    outline:none;
+    cursor:pointer;
+
+    background:var(--card);
+
+    color:var(--text);
+
+    padding:12px 18px;
+
+    border-radius:14px;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+
+    font-weight:600;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+}
+
+.days{
+
+    display:flex;
+
+    gap:10px;
+
+    overflow-x:auto;
+
+    padding-bottom:8px;
+
+    margin-bottom:30px;
+
+}
+
+.days::-webkit-scrollbar{
+
+    display:none;
+  
+.day-btn{
+
+    min-width:115px;
+
+    background:var(--paper);
+
+    border:1px solid var(--line);
+
+    border-radius:14px;
+
+    padding:14px 18px;
+
+    font-size:15px;
+
+}
+
+.day-btn.active{
+
+    background:var(--text);
+
+    color:white;
+
+}
+
+.schedule{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:25px;
+
+}
+
+.paper{
+
+    background:var(--paper);
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:var(--shadow);
+
+    border:1px solid var(--line);
+
+    animation:fade .45s ease;
+
+}
+
+.paper h2{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:34px;
+
+    margin-bottom:22px;
+
+    letter-spacing:2px;
+
+}
+
+.subject{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 0;
+
+    border-bottom:1px dashed var(--line);
+
+}
+
+.subject:last-child{
+
+    border:none;
+
+}
+
+.time{
+
+    font-weight:700;
+
+    font-size:15px;
+
+}
+
+.name{
+
+    color:var(--secondary);
+
+    font-weight:500;
+
+    text-align:right;
+
+}
+
+.break{
+
+    margin:18px 0;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:rgba(0,0,0,.05);
+
+    font-weight:600;
+
+    text-align:center;
+
+}
+
+body.dark .break{
+
+    background:rgba(255,255,255,.07);
+
+}
+
+.now{
+
+    border-left:5px solid #4caf50;
+
+    padding-left:12px;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+  @media(max-width:768px){
+
+    .logo{
+
+        font-size:28px;
+
+    }
+
+    .header{
+
+        flex-direction:column;
+        align-items:flex-start;
+
+    }
+
+    .actions{
+
+        width:100%;
+
+    }
+
+    .actions button{
+
+        flex:1;
+
+    }
+
+    .paper{
+
+        padding:22px;
+
+    }
+
+    .subject{
+
+        flex-direction:column;
+        align-items:flex-start;
+        gap:8px;
+
+    }
+
+    .name{
+
+        text-align:left;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div class="logo">
+            XI TKJ 4
+        </div>
+
+        <div class="actions">
+
+            <button id="themeBtn">
+                🌙 Dark Mode
+            </button>
+
+            <button id="todayBtn">
+                📍 Hari Ini
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="days" id="dayTabs">
+
+    </div>
+
+    <div id="statusCard" class="break">
+
+        Memuat jadwal...
+
+    </div>
+
+    <div id="schedule" class="schedule">
+
+    </div>
+
+</div>
+
+<script>
+
+const days=[
+
+"Senin",
+"Selasa",
+"Rabu",
+"Kamis",
+"Jum'at",
+"Sabtu"
+
+];
+
+let currentDay="Senin";
+
+const tabs=document.getElementById("dayTabs");
+
+const schedule=document.getElementById("schedule");
+
+const statusCard=document.getElementById("statusCard");
+  const scheduleData={
+
+"Senin":[
+
+{
+time:"07.00 - 07.40",
+subject:"KK - TKJ (4)"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"KK - TKJ (4)"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"FIKIH"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"BAHASA JAWA"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT PERTAMA (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"BAHASA JAWA"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"BISNIS DIGITAL"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"BISNIS DIGITAL"
+},
+
+{
+break:true,
+text:"🍽 ISTIRAHAT KEDUA (11.55 - 12.10)"
+},
+
+{
+time:"12.10 - 12.50",
+subject:"PKK"
+},
+
+{
+time:"12.50 - 13.30",
+subject:"PKK"
+}
+
+],
+
+"Selasa":[
+
+{
+time:"07.00 - 07.40",
+subject:"KK - TKJ (5)"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"KK - TKJ (5)"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"PABP"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"BAHASA INGGRIS"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT PERTAMA (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"BAHASA INGGRIS"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"MTK"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"BAHASA INDONESIA"
+},
+
+{
+break:true,
+text:"🍽 ISTIRAHAT KEDUA (11.55 - 12.10)"
+},
+
+{
+time:"12.10 - 12.50",
+subject:"KK - TKJ (3)"
+},
+
+{
+time:"12.50 - 13.30",
+subject:"KK - TKJ (3)"
+}
+
+"Rabu":[
+
+{
+time:"07.00 - 07.40",
+subject:"BAHASA INGGRIS"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"BAHASA INGGRIS"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"KK - TKJ (2)"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"KK - TKJ (2)"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT PERTAMA (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"KK - TKJ (2)"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"KK - TKJ (5)"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"KK - TKJ (5)"
+},
+
+{
+break:true,
+text:"🍽 ISTIRAHAT KEDUA (11.55 - 12.10)"
+},
+
+{
+time:"12.10 - 12.50",
+subject:"MTK"
+},
+
+{
+time:"12.50 - 13.30",
+subject:"MTK"
+}
+
+],
+
+"Kamis":[
+
+{
+time:"07.00 - 07.40",
+subject:"KK - TKJ (4)"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"KK - TKJ (4)"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"KK - TKJ (1)"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"KK - TKJ (1)"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT PERTAMA (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"PKK"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"KK - TKJ (2)"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"KK - TKJ (2)"
+},
+
+{
+break:true,
+text:"🍽 ISTIRAHAT KEDUA (11.55 - 12.10)"
+},
+
+{
+time:"12.10 - 12.50",
+subject:"PENDIDIKAN PANCASILA"
+},
+
+{
+time:"12.50 - 13.30",
+subject:"PENDIDIKAN PANCASILA"
+}
+
+],
+
+"Jum'at":[
+
+{
+time:"07.00 - 07.40",
+subject:"PJOK"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"PJOK"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"SEJARAH"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"SEJARAH"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"PABP"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"PABP"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"KENUAN"
+},
+
+{
+time:"12.10 - 12.50",
+subject:"QUR'AN HADIST"
+}
+
+],
+
+"Sabtu":[
+
+{
+time:"07.00 - 07.40",
+subject:"BAHASA INDONESIA"
+},
+
+{
+time:"07.40 - 08.20",
+subject:"BAHASA INDONESIA"
+},
+
+{
+time:"08.20 - 09.00",
+subject:"PKK"
+},
+
+{
+time:"09.00 - 09.40",
+subject:"PKK"
+},
+
+{
+break:true,
+text:"☕ ISTIRAHAT (09.40 - 09.55)"
+},
+
+{
+time:"09.55 - 10.35",
+subject:"MAPIL TKJ"
+},
+
+{
+time:"10.35 - 11.15",
+subject:"MAPIL TKJ"
+},
+
+{
+time:"11.15 - 11.55",
+subject:"KK - TKJ (1)"
+}
+
+};
+function renderTabs(){
+
+    tabs.innerHTML="";
+
+    days.forEach(day=>{
+
+        const button=document.createElement("button");
+
+        button.className="day-btn";
+
+        if(day===currentDay){
+
+            button.classList.add("active");
+
+        }
+
+        button.textContent=day;
+
+        button.onclick=()=>{
+
+            currentDay=day;
+
+            renderTabs();
+
+            renderSchedule();
+
+        };
+
+        tabs.appendChild(button);
+
+    });
+
+}
+
+function renderSchedule(){
+
+    schedule.innerHTML="";
+
+    const paper=document.createElement("div");
+
+    paper.className="paper";
+
+    const title=document.createElement("h2");
+
+    title.textContent=currentDay;
+
+    paper.appendChild(title);
+
+    scheduleData[currentDay].forEach(item=>{
+
+        if(item.break){
+
+            const br=document.createElement("div");
+
+            br.className="break";
+
+            br.innerHTML=item.text;
+
+            paper.appendChild(br);
+
+            return;
+
+        }
+
+        const row=document.createElement("div");
+
+        row.className="subject";
+
+        row.innerHTML=`
+
+        <div class="time">
+
+            ${item.time}
+
+        </div>
+
+        <div class="name">
+
+            ${item.subject}
+
+        </div>
+
+        `;
+
+        paper.appendChild(row);
+
+    });
+
+    schedule.appendChild(paper);
+
+    }
+  const themeBtn=document.getElementById("themeBtn");
+
+if(localStorage.getItem("theme")==="dark"){
+
+    document.body.classList.add("dark");
+
+    themeBtn.innerHTML="☀️ Light Mode";
+
+}
+
+themeBtn.onclick=()=>{
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+
+        localStorage.setItem("theme","dark");
+
+        themeBtn.innerHTML="☀️ Light Mode";
+
+    }else{
+
+        localStorage.setItem("theme","light");
+
+        themeBtn.innerHTML="🌙 Dark Mode";
+
+    }
+
+};
+
+const todayBtn=document.getElementById("todayBtn");
+
+todayBtn.onclick=()=>{
+
+    const index=new Date().getDay();
+
+    const map={
+
+        1:"Senin",
+        2:"Selasa",
+        3:"Rabu",
+        4:"Kamis",
+        5:"Jum'at",
+        6:"Sabtu"
+
+    };
+
+    if(map[index]){
+
+        currentDay=map[index];
+
+        renderTabs();
+
+        renderSchedule();
+
+        updateStatus();
+
+    }
+
+};
+
+(function(){
+
+    const index=new Date().getDay();
+
+    const map={
+
+        1:"Senin",
+        2:"Selasa",
+        3:"Rabu",
+        4:"Kamis",
+        5:"Jum'at",
+        6:"Sabtu"
+
+    };
+
+    if(map[index]){
+
+        currentDay=map[index];
+
+    }
+
+})();
+
+renderTabs();
+
+renderSchedule();
+  function toMinute(time){
+
+    const part=time.split(":");
+
+    return parseInt(part[0])*60+parseInt(part[1]);
+
+}
+
+function updateStatus(){
+
+    const today=currentDay;
+
+    const now=new Date();
+
+    const current=now.getHours()*60+now.getMinutes();
+
+    const data=scheduleData[today];
+
+    let found=false;
+
+    statusCard.innerHTML="";
+
+    document.querySelectorAll(".subject").forEach(el=>{
+
+        el.classList.remove("now");
+
+    });
+
+    const breaks=[
+
+        {
+            start:toMinute("09:40"),
+            end:toMinute("09:55"),
+            text:"☕ ISTIRAHAT PERTAMA"
+        },
+
+        {
+            start:toMinute("11:55"),
+            end:toMinute("12:10"),
+            text:"🍽 ISTIRAHAT KEDUA"
+        }
+
+    ];
+
+    for(const b of breaks){
+
+        if(current>=b.start && current<b.end){
+
+            const left=b.end-current;
+
+            statusCard.innerHTML=`
+
+            <b>${b.text}</b><br>
+
+            Sisa ${left} menit
+
+            `;
+
+            return;
+
+        }
+
+    }
+
+    const rows=document.querySelectorAll(".subject");
+
+    let rowIndex=0;
+
+    data.forEach(item=>{
+
+        if(item.break) return;
+
+        const split=item.time.split(" - ");
+
+        const start=toMinute(split[0].replace(".",":"));
+
+        const end=toMinute(split[1].replace(".",":"));
+
+        if(current>=start && current<end){
+
+            rows[rowIndex].classList.add("now");
+
+            const left=end-current;
+
+            statusCard.innerHTML=`
+
+            📖 <b>${item.subject}</b><br>
+
+            ${item.time}<br>
+
+            Sisa ${left} menit
+
+            `;
+
+            found=true;
+
+        }
+
+        rowIndex++;
+
+    });
+
+    if(found) return;
+
+    if(current<toMinute("07:00")){
+
+        statusCard.innerHTML=`
+
+        🌅 <b>Belum Masuk Sekolah</b>
+
+        `;
+
+        return;
+
+    }
+
+    statusCard.innerHTML=`
+
+    🎉 <b>Sekolah Selesai</b>
+
+    Sampai jumpa besok.
+
+    `;
+
+}
+
+updateStatus();
+
+setInterval(updateStatus,60000);
+  function secondNow(){
+
+    const now=new Date();
+
+    return (now.getHours()*3600)+(now.getMinutes()*60)+now.getSeconds();
+
+}
+
+function secondTime(text){
+
+    const p=text.split(":");
+
+    return (parseInt(p[0])*3600)+(parseInt(p[1])*60);
+
+}
+
+function formatCountdown(sec){
+
+    if(sec<0) sec=0;
+
+    const h=Math.floor(sec/3600);
+
+    const m=Math.floor((sec%3600)/60);
+
+    const s=sec%60;
+
+    return String(h).padStart(2,"0")+" : "+String(m).padStart(2,"0")+" : "+String(s).padStart(2,"0");
+
+}const nowSecond=secondNow();
+
+const split=item.time.split(" - ");
+
+const start=secondTime(split[0].replace(".",":"));
+
+const end=secondTime(split[1].replace(".",":"));
+
+if(nowSecond>=start && nowSecond<end){
+
+    rows[rowIndex].classList.add("now");
+
+    statusCard.innerHTML=`
+
+    <h3>📖 Sedang Berlangsung</h3>
+
+    <h2>${item.subject}</h2>
+
+    <p>${item.time}</p>
+
+    <br>
+
+    <b>${formatCountdown(end-nowSecond)}</b>
+
+    `;
+
+    found=true;
+
+}
+  const left=(b.end*60)-nowSecond;
+
+statusCard.innerHTML=`
+
+<h3>${b.text}</h3>
+
+<br>
+
+<b>${formatCountdown(left)}</b>
+
+`;
+  setInterval(updateStatus,1000);
+  setInterval(updateStatus,60000);
+  body{
+
+    background:
+    radial-gradient(circle at top left,#f7f3ea 0%,#e7dfd2 45%,#ddd4c4 100%);
+
+    color:var(--text);
+
+    font-family:'Inter',sans-serif;
+
+    transition:.35s;
+
+    overflow-x:hidden;
+
+    position:relative;
+
+  }
+  body.dark{
+
+    --bg:#171717;
+    --paper:#242424;
+    --card:#2d2d2d;
+    --text:#fafafa;
+    --secondary:#bdbdbd;
+    --line:#3e3e3e;
+
+    background:
+    radial-gradient(circle at top,#2b2b2b,#171717);
+
+                                           }
+  body::after{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:.08;
+
+    mix-blend-mode:multiply;
+
+    background-image:
+
+    radial-gradient(circle,#000 0.8px,transparent 1px),
+
+    radial-gradient(circle,#000 0.5px,transparent .8px),
+
+    linear-gradient(transparent 96%,rgba(0,0,0,.05));
+
+    background-size:
+
+    22px 22px,
+
+    17px 17px,
+
+    100% 4px;
+
+}
+  .paper{
+
+    position:relative;
+
+    background:
+
+    linear-gradient(
+
+    rgba(255,255,255,.92),
+
+    rgba(245,240,231,.96)
+
+    );
+
+    border-radius:26px;
+
+    padding:30px;
+
+    border:1px solid rgba(0,0,0,.08);
+
+    box-shadow:
+
+    0 20px 45px rgba(0,0,0,.12),
+
+    inset 0 1px rgba(255,255,255,.8),
+
+    inset 0 -2px rgba(0,0,0,.03);
+
+    overflow:hidden;
+
+                    }
+  .paper::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    opacity:.06;
+
+    background-image:
+
+    repeating-linear-gradient(
+
+    0deg,
+
+    transparent,
+
+    transparent 3px,
+
+    rgba(0,0,0,.04) 4px
+
+    );
+
+      }
+  
+  .paper::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:100%;
+
+    height:18px;
+
+    background:
+
+    radial-gradient(circle at 10px 0,transparent 10px,#e6dccd 11px),
+
+    radial-gradient(circle at 30px 0,transparent 10px,#e6dccd 11px);
+
+    background-size:40px 20px;
+
+    opacity:.45;
+
+      }
+  
+  
